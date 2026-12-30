@@ -1,0 +1,120 @@
+<div class="container">
+    <div *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+    </div>
+
+    <div class="header">
+        <h3>Leave Request List</h3>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Employee Email</th>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Reason</th>
+                    <th>Manager Comment</th>
+                    <th>Status</th>
+                    <th>Created On</th>
+                    <th>Updated On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let leave of leaveRequests; let i = index">
+
+                    <td> {{ leave.EmployeeEmail }}</td>
+
+                    <td>{{ leave.Type }}</td>
+
+                    <td>{{ leave.StartDate | date:'dd/MM/yyyy' }}</td>
+
+                    <td>{{ leave.EndDate | date:'dd/MM/yyyy' }}</td>
+
+                    <td>{{ leave.Reason }}</td>
+
+                    <td>{{ leave.ManagerComment }}</td>
+
+                    <td>
+                        <span class="badge" [ngClass]="{
+                            'pending': leave.Status === 'Pending',
+                            'approved': leave.Status === 'Approved',
+                            'rejected': leave.Status === 'Rejected',
+                            'cancelled': leave.Status === 'Cancelled'
+                        }">
+                            {{ leave.Status }}
+                        </span>
+                    </td>
+
+                    <td>{{ leave.CreatedOn | date:'dd/MM/yyyy HH:mm'}}</td>
+
+                    <td>{{ leave.UpdatedOn | date:'dd/MM/yyyy HH:mm' }}</td>
+
+                    <td>
+                        <div class="action-buttons">
+
+                            <button class="approve-btn" [disabled]="leave.Status !== 'Pending'"
+                                (click)="approveLeave(leave)">
+                                Approve
+                            </button>
+
+                            <button class="reject-btn" [disabled]="leave.Status !== 'Pending'"
+                                (click)="rejectLeave(leave)">
+                                Reject
+                            </button>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                <tr *ngIf=" leaveRequests.length===0">
+                    <td colspan="8" class="empty">
+                        No leave requests found.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+
+<div class="modal-overlay" *ngIf="showRejectModal">
+
+    <div class="modal">
+
+        <h3>Reject Leave Request</h3>
+
+        <p>Please provide a reason for rejecting this leave.</p>
+
+        <textarea [(ngModel)]="rejectComment" placeholder="Enter rejection reason..." rows="4">
+        </textarea>
+
+        <div class="modal-actions">
+
+            <button class="cancel-btn" (click)="closeRejectModal()">
+                Cancel
+            </button>
+
+            <button class="confirm-reject-btn" [disabled]="!rejectComment.trim()" (click)="confirmReject()">
+                Confirm Reject
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

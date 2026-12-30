@@ -1,0 +1,15 @@
+.app-container {
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.navbar {
+    height: 72px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}

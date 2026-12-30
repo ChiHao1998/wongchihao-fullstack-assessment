@@ -1,0 +1,83 @@
+<div class="container">
+    <div *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+    </div>
+
+    <div class="header">
+        <h3>Leave Request List</h3>
+
+        <button class="apply-btn" (click)="navigateToLeaveRequest()">
+            + Apply Leave
+        </button>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Reason</th>
+                    <th>Manager Comment</th>
+                    <th>Status</th>
+                    <th>Created On</th>
+                    <th>Updated On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let leave of leaveRequests; let i = index">
+
+                    <td>{{ leave.Type }}</td>
+
+                    <td>{{ leave.StartDate | date:'dd/MM/yyyy' }}</td>
+
+                    <td>{{ leave.EndDate | date:'dd/MM/yyyy' }}</td>
+
+                    <td>{{ leave.Reason }}</td>
+
+                    <td>{{ leave.ManagerComment }}</td>
+
+                    <td>
+                        <span class="badge" [ngClass]="{
+                            'pending': leave.Status === 'Pending',
+                            'approved': leave.Status === 'Approved',
+                            'rejected': leave.Status === 'Rejected',
+                            'cancelled': leave.Status === 'Cancelled'
+                        }">
+                            {{ leave.Status }}
+                        </span>
+                    </td>
+
+                    <td>{{ leave.CreatedOn | date:'dd/MM/yyyy HH:mm'}}</td>
+
+                    <td>{{ leave.UpdatedOn | date:'dd/MM/yyyy HH:mm' }}</td>
+
+                    <td>
+                        <button class="cancel-btn" [disabled]="leave.Status !== 'Pending'" (click)="cancelLeave(leave)">
+                            Cancel
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr *ngIf=" leaveRequests.length===0">
+                    <td colspan="8" class="empty">
+                        No leave requests found.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
